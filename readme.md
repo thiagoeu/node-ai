@@ -1,35 +1,108 @@
 # Node AI Lab
 
-Laboratório de estudos para aprender a construir aplicações e agentes com LLMs usando:
+Laboratório de estudos para aprender engenharia de aplicações com LLMs usando TypeScript, Node.js e Ollama.
+
+O objetivo deste projeto é estudar os fundamentos de forma progressiva, entendendo como agentes funcionam por baixo dos panos antes de usar abstrações como LangChain.
+
+---
+
+## Objetivo
+
+Aprender na prática:
+
+- inferência local
+- controle de contexto
+- memória conversacional
+- engenharia de prompts
+- agentes orientados por contexto
+- integração com modelos locais
+- arquitetura para aplicações com LLM
+
+---
+
+## Stack
 
 - TypeScript
 - Node.js
 - Ollama
-- Modelos locais
-
-O objetivo deste projeto é estudar os fundamentos por etapas, entendendo cada conceito antes de abstrair com frameworks como LangChain.
+- Docker
 
 ---
 
-## Objetivos
+## Estrutura
 
-Estudar na prática:
+```txt
+src/
+├── ai-lab/
+│   ├── terminal-chat/
+│   ├── context-control/
+│   └── sales-agent/
+│
+└── shared/
+    ├── providers/
+    └── types/
+```
 
-- inferência local
-- geração de texto
-- chat conversacional
-- memória de contexto
-- system prompts
-- tool calling
-- agentes
+### ai-lab
+
+Contém os exercícios e experimentos progressivos.
+
+### shared
+
+Infraestrutura reutilizável:
+
+- comunicação com modelos
+- tipagens
+- providers
+- contratos
+
+---
+
+## Exercícios
+
+### Terminal Chat
+
+Primeiro chat interativo no terminal.
+
+Conceitos estudados:
+
+- comunicação com LLM
+- histórico de mensagens
+- loop conversacional
+- parsing de resposta
+
+---
+
+### Context Control
+
+Controle da memória conversacional.
+
+Conceitos estudados:
+
+- janela de contexto
+- descarte de histórico
+- tradeoff entre memória e performance
+
+---
+
+### Sales Agent
+
+Agente contextual orientado a vendas.
+
+Conceitos estudados:
+
+- system prompt
+- persona
+- catálogo injetado via contexto
+- restrições comportamentais
 
 ---
 
 ## Requisitos
 
-Ter o Ollama instalado e rodando localmente.
+Ter o Ollama instalado.
 
-Baixar o modelo:
+Baixar um modelo local:
 
 ```bash
 ollama pull llama3.2
@@ -51,36 +124,17 @@ Instalar dependências:
 npm install
 ```
 
----
+Subir container (opcional):
 
-## Estrutura do projeto
-
-```txt
-src/
-├── shared/
-│   └── ollama.ts
-│
-├── terminal-chat/
-│   └── index.ts
+```bash
+docker compose up -d
 ```
-
-### shared
-
-Contém utilitários reutilizáveis para comunicação com o Ollama.
-
-### terminal-chat
-
-Primeiro exercício de chat interativo com:
-
-- histórico de mensagens
-- contexto conversacional
-- memória em runtime
 
 ---
 
 ## Executando
 
-### Chat interativo no terminal
+### Terminal Chat
 
 ```bash
 npm run dev:terminal-chat
@@ -88,34 +142,37 @@ npm run dev:terminal-chat
 
 ---
 
-## Conceitos estudados
+## Conceitos estudados até agora
 
-### 1. Text generation
+### Inferência local
 
-Aprendizados:
-
-- chamadas HTTP para LLM
-- parsing de resposta
+- chamadas HTTP
+- payloads para modelos
 - latência
 
----
-
-### 2. Sampling
+### Sampling
 
 Parâmetros explorados:
 
-- `temperature`
-- `top_p`
-- `num_predict`
+- temperature
+- top_p
+- num_predict
+
+### Context Window
+
+Entendimento de:
+
+- limite de contexto
+- perda de memória
+- estratégias de retenção
 
 ---
 
-### 3. Conversational memory
+## Próximos tópicos
 
-Implementado via:
-
-- `messages[]`
-- roles:
-  - system
-  - user
-  - assistant
+- [ ] memória persistente
+- [ ] tool calling
+- [ ] streaming
+- [ ] RAG
+- [ ] múltiplos agentes
+- [ ] LangChain

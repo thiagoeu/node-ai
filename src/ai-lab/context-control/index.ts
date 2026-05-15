@@ -1,7 +1,7 @@
 import readline from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
-import { askModel } from "../shared/providers/ollama.js";
-import type { Message } from "../shared/types/message.js";
+import { askModel } from "../../shared/providers/ollama.js";
+import type { Message } from "../../shared/types/message.js";
 
 const rl = readline.createInterface({ input, output });
 
