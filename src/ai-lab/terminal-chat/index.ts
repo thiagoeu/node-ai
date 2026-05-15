@@ -1,6 +1,7 @@
 import readline from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
-import { askModel, type Message } from "../shared/ollama.js";
+import { askModel } from "../shared/providers/ollama.js";
+import type { Message } from "../shared/types/message.js";
 
 const rl = readline.createInterface({ input, output });
 
@@ -10,8 +11,6 @@ const messages: Message[] = [
     content: "Você é um tutor técnico objetivo.",
   },
 ];
-
-const MAX_MESSAGES = 2;
 
 async function chat() {
   console.log("Chat iniciado. Digite 'sair' para encerrar.\n");
@@ -28,10 +27,6 @@ async function chat() {
       role: "user",
       content: userInput,
     });
-
-    if (messages.length > MAX_MESSAGES) {
-      messages.splice(1, 2);
-    }
 
     console.time("resposta");
 

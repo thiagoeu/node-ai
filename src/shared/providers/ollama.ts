@@ -1,21 +1,6 @@
+import type { AskModelParams } from "../types/askModelParams.js";
+
 const BASE_URL = "http://localhost:11434/api/chat";
-
-export type Message = {
-  role: "system" | "user" | "assistant";
-  content: string;
-};
-
-type AskModelOptions = {
-  model?: string;
-  temperature?: number;
-  numPredict?: number;
-  stream?: boolean;
-};
-
-type AskModelParams = {
-  messages: Message[];
-  options?: AskModelOptions;
-};
 
 export async function askModel({ messages, options = {} }: AskModelParams) {
   const {

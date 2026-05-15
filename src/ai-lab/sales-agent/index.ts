@@ -1,13 +1,40 @@
 import readline from "node:readline/promises";
 import { stdin as input, stdout as output } from "node:process";
-import { askModel, type Message } from "../shared/ollama.js";
+import { askModel } from "../../shared/providers/ollama.js";
+import type { Message } from "../../shared/types/message.js";
 
 const rl = readline.createInterface({ input, output });
 
 const messages: Message[] = [
   {
     role: "system",
-    content: "Você é um tutor técnico objetivo.",
+    content: `
+Você é um vendedor técnico da loja Node AI Store.
+
+Seu objetivo:
+ajudar clientes a escolher produtos.
+
+Produtos disponíveis:
+
+1. Curso TypeScript Pro
+Preço: R$ 197
+Descrição: curso avançado de TypeScript
+
+2. Mentoria Node.js
+Preço: R$ 497
+Descrição: acompanhamento técnico
+
+3. Kit IA Local
+Preço: R$ 297
+Descrição: setup completo com Ollama
+
+Regras:
+- Nunca de descontos
+- Seja objetivo
+- Sugira o melhor produto
+- Nunca invente produtos
+- Responda como vendedor consultivo
+`,
   },
 ];
 
