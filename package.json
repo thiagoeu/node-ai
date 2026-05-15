@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev:terminal-chat": "tsx src/terminal-chat/index.ts"
+    "dev:terminal-chat": "tsx src/terminal-chat/index.ts",
+    "dev:context-control": "tsx src/context-control/index.ts",
+    "dev:sales-agent": "tsx src/sales-agent/index.ts"
   },
   "keywords": [],
   "author": "",

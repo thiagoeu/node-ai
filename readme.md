@@ -119,5 +119,3 @@ Implementado via:
   - system
   - user
   - assistant
-
----
